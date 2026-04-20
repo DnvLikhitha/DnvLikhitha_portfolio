@@ -96,8 +96,8 @@ const Hero = ({ data }) => {
           </div>
           <div className="hero-stats">
             <div className="hero-stats-title">Quick Stats</div>
-            <div className="hero-stats-number">200+ 3+</div>
-            <div className="hero-stats-title">Problems | Yrs</div>
+            <div className="hero-stats-number">200+</div>
+            <div className="hero-stats-title">Problems Solved</div>
           </div>
         </div>
       </div>
