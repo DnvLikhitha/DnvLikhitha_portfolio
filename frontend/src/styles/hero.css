@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 140px 60px 80px;
+  padding: 140px 80px 80px;
   position: relative;
 }
 
@@ -59,6 +59,20 @@
   color: var(--color-pink);
   margin-bottom: 32px;
   letter-spacing: 1px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
 
 .hero-tagline {

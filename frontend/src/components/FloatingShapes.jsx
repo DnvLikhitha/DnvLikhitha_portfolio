@@ -6,10 +6,8 @@ const FloatingShapes = () => {
     <div className="floating-shapes">
       <div className="shape shape-circle-pink shape-1"></div>
       <div className="shape shape-rect-yellow shape-2"></div>
-      <div className="shape shape-rect-mint shape-3"></div>
-      <div className="shape shape-rect-lime shape-4"></div>
-      <div className="shape shape-circle-pink shape-5"></div>
-      <div className="shape shape-rect-yellow shape-6"></div>
+      <div className="shape shape-rect-mint shape-5"></div>
+      <div className="shape shape-rect-lime shape-6"></div>
     </div>
   );
 };
