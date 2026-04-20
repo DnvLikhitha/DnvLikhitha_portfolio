@@ -1,0 +1,70 @@
+.skills-section {
+  background: var(--color-bg-primary);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.skill-category {
+  padding: 32px;
+}
+
+.skill-category-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent-yellow);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.skill-badge {
+  background: var(--color-bg-card-light);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(244, 196, 48, 0.2);
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 12px;
+  box-shadow: 
+    4px 4px 8px var(--color-shadow-dark),
+    -4px -4px 8px var(--color-shadow-light);
+  transition: all 0.3s ease;
+  cursor: none;
+}
+
+.skill-badge:hover {
+  background: var(--color-accent-yellow);
+  color: var(--color-bg-primary);
+  border-color: var(--color-accent-yellow-light);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 16px rgba(244, 196, 48, 0.4),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .skill-category {
+    padding: 24px;
+  }
+
+  .skill-badge {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+}
