@@ -53,13 +53,34 @@ export const portfolioData = {
     },
     {
       id: 2,
+      title: "AI Resume Matchmaker",
+      technologies: ["Python", "NLP", "Machine Learning", "GenAI", "Vector Databases"],
+      description: "Developed an AI-powered model using NLP and machine learning to evaluate alignment between resumes and job descriptions, reducing screening time and improving hiring efficiency. Implemented a GenAI-based approach with vector databases and an interactive UI, enabling higher accuracy, versatile job description handling, and real-time candidate matching.",
+      link: "https://github.com/DnvLikhitha/AI-Resume-Matchmaker_May_2024"
+    },
+    {
+      id: 3,
+      title: "Smart Parking System",
+      technologies: ["C++", "Object-Oriented Design"],
+      description: "Built a smart parking system in C++ using OOP concepts to manage parking spots, vehicle types, and real-time availability. Implemented reservation handling and pricing logic with entry/exit time tracking and spot-type support (compact, large, electric, disabled), improving automated parking management and payment calculation.",
+      link: "https://github.com/DnvLikhitha/Smart-Parking-System"
+    },
+    {
+      id: 4,
+      title: "EpicShelf",
+      technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
+      description: "Developed a full-stack platform using PHP and MySQL for 50+ users to trade/rent books, promoting sustainability. Integrated wallet-based transactions and an automated tracking system, reducing manual overhead by 25%.",
+      link: "https://epicshelf.aadarshsenapati.in/"
+    },
+    {
+      id: 5,
       title: "Multilingual Government Scheme Support System",
       technologies: ["Python", "FastAPI", "RAG", "LLMs", "Vector DBs"],
       description: "Built a Retrieval-Augmented Generation (RAG) pipeline that uses HuggingFace sentence-transformer embeddings and ChromaDB vector search to retrieve relevant government schemes with high precision. Implemented end-to-end multilingual NLP workflow (translation → embeddings → retrieval → LLM generation), supporting 13+ Indian languages for broad accessibility.",
       link: "#"
     },
     {
-      id: 3,
+      id: 6,
       title: "ConvoX",
       technologies: ["MERN Stack", "Socket.IO", "Redux Toolkit"],
       description: "Built a real-time chat app supporting 100+ concurrent users, enabling low-latency messaging, group chats, and media sharing with secure JWT authentication. Optimized APIs and MongoDB queries, reducing message load time by 30% and improving system responsiveness.",
@@ -104,11 +125,17 @@ export const portfolioData = {
       id: 2,
       name: "Artificial Intelligence Primer Certification",
       issuer: "Infosys Springboard"
+    },
+    {
+      id: 3,
+      name: "Fundamentals of AI & ML: Introduction to Artificial Intelligence",
+      issuer: "Skillsoft"
     }
   ],
   
   achievements: [
     "Secured Top 5 position (5th place) out of 120+ teams in the Hackverse Hackathon organized by JNTU Kakinada.",
+    "Recognized as a Finalist in the SRM AP NeoCodeathon 2024.",
     "Secured 2nd position in a hackathon conducted by Singularity Lab.",
     "Serving as the Co-Convenor of the Coding Club, leading and organizing coding events and initiatives."
   ],
