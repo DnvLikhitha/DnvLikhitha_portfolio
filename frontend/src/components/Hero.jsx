@@ -88,7 +88,11 @@ const Hero = ({ data }) => {
 
         <div className="hero-illustration">
           <div className="hero-img-container">
-            <Code2 size={200} strokeWidth={1} />
+            <img 
+              src="/profile-photo.jpg" 
+              alt="DNV Likhitha Chittineedi" 
+              className="hero-profile-img"
+            />
           </div>
           <div className="hero-stats">
             <div className="hero-stats-title">Quick Stats</div>
