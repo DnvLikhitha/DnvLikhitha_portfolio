@@ -29,7 +29,7 @@
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #8b6f47, transparent);
+  background: radial-gradient(circle, var(--color-green-light), transparent);
   top: 50%;
   right: -150px;
   animation-delay: 5s;
@@ -47,7 +47,7 @@
 .orb-4 {
   width: 350px;
   height: 350px;
-  background: radial-gradient(circle, #6d5436, transparent);
+  background: radial-gradient(circle, var(--color-green-light), transparent);
   top: 20%;
   left: 50%;
   animation-delay: 15s;
