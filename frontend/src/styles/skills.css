@@ -4,8 +4,8 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
 }
 
 .skill-category {
@@ -13,44 +13,36 @@
 }
 
 .skill-category-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-accent-yellow);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-black);
   margin-bottom: 24px;
-  text-align: center;
+  letter-spacing: 1px;
 }
 
 .skill-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  justify-content: center;
 }
 
 .skill-badge {
-  background: var(--color-bg-card-light);
-  color: var(--color-text-primary);
-  border: 1px solid rgba(244, 196, 48, 0.2);
+  background: var(--color-white);
+  color: var(--color-black);
+  border: 3px solid var(--color-black);
   padding: 10px 18px;
   font-size: 0.95rem;
-  font-weight: 500;
-  border-radius: 12px;
-  box-shadow: 
-    4px 4px 8px var(--color-shadow-dark),
-    -4px -4px 8px var(--color-shadow-light);
-  transition: all 0.3s ease;
-  cursor: none;
+  font-weight: 600;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--color-black);
+  transition: all 0.2s ease;
 }
 
 .skill-badge:hover {
-  background: var(--color-accent-yellow);
-  color: var(--color-bg-primary);
-  border-color: var(--color-accent-yellow-light);
-  transform: translateY(-3px);
-  box-shadow: 
-    0 8px 16px rgba(244, 196, 48, 0.4),
-    inset 2px 2px 4px rgba(255, 255, 255, 0.2);
+  background: var(--color-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-black);
 }
 
 @media (max-width: 768px) {
@@ -61,10 +53,5 @@
 
   .skill-category {
     padding: 24px;
-  }
-
-  .skill-badge {
-    padding: 8px 14px;
-    font-size: 0.9rem;
   }
 }

@@ -10,8 +10,7 @@ import Certifications from './Certifications';
 import CodingProfiles from './CodingProfiles';
 import Footer from './Footer';
 import Navigation from './Navigation';
-import CustomCursor from './CustomCursor';
-import BackgroundOrbs from './BackgroundOrbs';
+import FloatingShapes from './FloatingShapes';
 import '../styles/portfolio.css';
 
 const Portfolio = () => {
@@ -43,8 +42,7 @@ const Portfolio = () => {
 
   return (
     <div className="portfolio-container">
-      <CustomCursor />
-      <BackgroundOrbs />
+      <FloatingShapes />
       <Navigation activeSection={activeSection} />
       
       <main className="portfolio-main">

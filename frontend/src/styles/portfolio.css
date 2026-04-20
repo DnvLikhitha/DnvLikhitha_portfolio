@@ -1,24 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --color-bg-primary: #0a2818;
-  --color-bg-secondary: #0d3321;
-  --color-bg-card: #10392a;
-  --color-bg-card-light: #164833;
+  --color-bg-primary: #FFFEF2;
+  --color-bg-secondary: #FFF9E6;
+  --color-yellow: #FFD700;
+  --color-pink: #FF006E;
+  --color-mint: #00FFD4;
+  --color-lime: #CCFF00;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
   
-  --color-text-primary: #fffff0;
-  --color-text-secondary: #f5f5dc;
-  --color-text-muted: #e8e8d0;
-  
-  --color-accent-yellow: #f4c430;
-  --color-accent-yellow-dark: #d4a520;
-  --color-accent-yellow-light: #ffd700;
-  
-  --color-shadow-dark: rgba(0, 0, 0, 0.4);
-  --color-shadow-light: rgba(255, 255, 255, 0.05);
-  
-  --color-green-light: #2a5d4e;
-  --color-green-dark: #051810;
+  --border-width: 5px;
+  --shadow-offset: 6px;
 }
 
 * {
@@ -32,11 +25,10 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   background: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  color: var(--color-black);
   overflow-x: hidden;
-  cursor: none;
 }
 
 .portfolio-container {
@@ -53,115 +45,82 @@ body {
 .section-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 100px 80px;
+  padding: 100px 60px;
 }
 
 .section-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 400;
+  color: var(--color-black);
   text-align: center;
-  margin-bottom: 80px;
+  margin-bottom: 60px;
+  letter-spacing: 2px;
   position: relative;
   display: inline-block;
   width: 100%;
 }
 
+.section-title .highlight {
+  color: var(--color-pink);
+}
+
 .section-title::after {
   content: '';
   position: absolute;
-  bottom: -15px;
+  bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 120px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-accent-yellow), var(--color-accent-yellow-light));
-  border-radius: 2px;
+  width: 150px;
+  height: 6px;
+  background: var(--color-pink);
 }
 
-.neumorphic-card {
-  background: var(--color-bg-card);
-  border-radius: 30px;
+.brutalist-card {
+  background: var(--color-white);
+  border: var(--border-width) solid var(--color-black);
   padding: 40px;
-  box-shadow: 
-    12px 12px 24px var(--color-shadow-dark),
-    -12px -12px 24px var(--color-shadow-light);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-black);
+  transition: all 0.2s ease;
 }
 
-.neumorphic-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 
-    16px 16px 32px var(--color-shadow-dark),
-    -16px -16px 32px var(--color-shadow-light),
-    0 0 30px rgba(244, 196, 48, 0.2);
+.brutalist-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 var(--color-black);
 }
 
-.neumorphic-btn {
-  background: var(--color-bg-card);
-  border: none;
-  border-radius: 20px;
-  padding: 16px 32px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--color-text-primary);
-  cursor: none;
-  box-shadow: 
-    8px 8px 16px var(--color-shadow-dark),
-    -8px -8px 16px var(--color-shadow-light);
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+.brutalist-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  background: var(--color-yellow);
+  color: var(--color-black);
+  border: var(--border-width) solid var(--color-black);
+  padding: 14px 32px;
+  box-shadow: 5px 5px 0 var(--color-black);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-.neumorphic-btn::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(244, 196, 48, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
+.brutalist-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--color-black);
 }
 
-.neumorphic-btn:hover::before {
-  width: 300px;
-  height: 300px;
+.brutalist-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-black);
 }
 
-.neumorphic-btn:hover {
-  box-shadow: 
-    inset 4px 4px 8px var(--color-shadow-dark),
-    inset -4px -4px 8px var(--color-shadow-light);
-  color: var(--color-accent-yellow);
+.brutalist-btn.secondary {
+  background: var(--color-white);
 }
 
-.neumorphic-btn:active {
-  box-shadow: 
-    inset 6px 6px 12px var(--color-shadow-dark),
-    inset -6px -6px 12px var(--color-shadow-light);
-  transform: scale(0.98);
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.brutalist-btn.pink {
+  background: var(--color-pink);
+  color: var(--color-white);
 }
 
 @media (max-width: 1024px) {
@@ -170,27 +129,20 @@ body {
   }
   
   .section-title {
-    font-size: 2.8rem;
-    margin-bottom: 60px;
+    font-size: 3.5rem;
   }
 }
 
 @media (max-width: 768px) {
-  body {
-    cursor: auto;
-  }
-  
   .section-container {
     padding: 60px 24px;
   }
   
   .section-title {
-    font-size: 2.2rem;
-    margin-bottom: 40px;
+    font-size: 2.8rem;
   }
   
-  .neumorphic-card {
+  .brutalist-card {
     padding: 24px;
-    border-radius: 20px;
   }
 }

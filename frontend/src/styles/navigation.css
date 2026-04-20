@@ -4,132 +4,113 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 20px 0;
-  transition: all 0.3s ease;
-  background: transparent;
-}
-
-.navigation.scrolled {
-  background: rgba(10, 40, 24, 0.95);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  background: var(--color-white);
+  border-bottom: var(--border-width) solid var(--color-black);
 }
 
 .nav-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 80px;
+  padding: 20px 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .nav-logo {
-  font-family: 'Poppins', sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  cursor: none;
-  transition: all 0.3s ease;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: var(--color-yellow);
+  padding: 8px 20px;
+  border: var(--border-width) solid var(--color-black);
+  box-shadow: 4px 4px 0 var(--color-black);
+  transition: all 0.2s ease;
 }
 
-.logo-text {
-  background: linear-gradient(135deg, var(--color-accent-yellow), var(--color-accent-yellow-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.nav-logo:hover .logo-text {
-  filter: brightness(1.2);
+.nav-logo:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-black);
 }
 
 .nav-links {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
 }
 
 .nav-link {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 500;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
   font-size: 1rem;
-  color: var(--color-text-secondary);
+  color: var(--color-black);
   background: transparent;
   border: none;
-  padding: 12px 24px;
-  border-radius: 16px;
-  cursor: none;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.nav-link::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: var(--color-accent-yellow);
-  transition: width 0.3s ease;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--color-accent-yellow);
+  background: var(--color-mint);
+  border: var(--border-width) solid var(--color-black);
+  box-shadow: 3px 3px 0 var(--color-black);
+  transform: translate(-1px, -1px);
 }
 
-.nav-link:hover::before,
-.nav-link.active::before {
-  width: 60%;
+.nav-link.cta {
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--color-black);
+  box-shadow: 4px 4px 0 var(--color-black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.nav-link.cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-black);
 }
 
 .mobile-menu-btn {
   display: none;
-  background: var(--color-bg-card);
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  color: var(--color-text-primary);
-  cursor: none;
-  box-shadow: 
-    6px 6px 12px var(--color-shadow-dark),
-    -6px -6px 12px var(--color-shadow-light);
-  transition: all 0.3s ease;
-}
-
-.mobile-menu-btn:hover {
-  color: var(--color-accent-yellow);
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--color-black);
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--color-black);
 }
 
 @media (max-width: 768px) {
   .nav-container {
-    padding: 0 24px;
+    padding: 16px 24px;
   }
 
   .nav-logo {
-    font-size: 1.5rem;
+    font-size: 2rem;
   }
 
   .mobile-menu-btn {
     display: block;
-    cursor: pointer;
   }
 
   .nav-links {
     position: fixed;
-    top: 70px;
+    top: 80px;
     right: -100%;
     width: 280px;
-    height: calc(100vh - 70px);
-    background: rgba(10, 40, 24, 0.98);
-    backdrop-filter: blur(20px);
+    height: calc(100vh - 80px);
+    background: var(--color-white);
+    border-left: var(--border-width) solid var(--color-black);
     flex-direction: column;
     padding: 40px 24px;
-    gap: 8px;
-    transition: right 0.4s ease;
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
+    gap: 12px;
+    transition: right 0.3s ease;
   }
 
   .nav-links.mobile-open {
@@ -138,12 +119,9 @@
 
   .nav-link {
     width: 100%;
-    text-align: left;
+    text-align: center;
     padding: 16px 20px;
-  }
-
-  .nav-link::before {
-    left: 20px;
-    transform: none;
+    border: var(--border-width) solid var(--color-black);
+    box-shadow: 4px 4px 0 var(--color-black);
   }
 }

@@ -1,71 +1,34 @@
-import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Phone, ChevronDown } from 'lucide-react';
+import React from 'react';
+import { Github, Linkedin, Mail, Phone, Code2 } from 'lucide-react';
 import { Button } from './ui/button';
 import '../styles/hero.css';
 
 const Hero = ({ data }) => {
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
-  const titles = [
-    'Software Engineer',
-    'AI/ML Developer',
-    'Full-Stack Developer',
-    'Problem Solver'
-  ];
-
-  useEffect(() => {
-    const handleTyping = () => {
-      const currentTitle = titles[loopNum % titles.length];
-      const updatedText = isDeleting
-        ? currentTitle.substring(0, displayText.length - 1)
-        : currentTitle.substring(0, displayText.length + 1);
-
-      setDisplayText(updatedText);
-
-      if (!isDeleting && updatedText === currentTitle) {
-        setTimeout(() => setIsDeleting(true), 2000);
-        setTypingSpeed(100);
-      } else if (isDeleting && updatedText === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-        setTypingSpeed(150);
-      } else {
-        setTypingSpeed(isDeleting ? 50 : 150);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, loopNum, typingSpeed]);
-
-  const scrollToNext = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section id="home" className="hero-section">
       <div className="hero-content">
         <div className="hero-text">
-          <div className="hero-greeting">Hello, I'm</div>
-          <h1 className="hero-name">{data.name}</h1>
+          <div className="hero-badge">Hello, I'm</div>
+          <h1 className="hero-name">
+            <span className="highlight">DNV Likhitha</span><br />
+            Chittineedi
+          </h1>
           <div className="hero-title">
-            <span className="typing-text">{displayText}</span>
-            <span className="typing-cursor">|</span>
+            Software Engineer & AI Engineer
           </div>
-          <p className="hero-tagline">{data.tagline}</p>
+          <p className="hero-tagline">
+            Computer Science student at SRM University AP, passionate about building intelligent systems and solving complex problems with AI/ML.
+          </p>
           
           <div className="hero-actions">
             <Button 
-              className="neumorphic-btn primary-btn"
+              className="brutalist-btn"
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              View Projects
+              View My Work
             </Button>
             <Button 
-              className="neumorphic-btn secondary-btn"
+              className="brutalist-btn secondary"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Get In Touch
@@ -74,23 +37,27 @@ const Hero = ({ data }) => {
 
           <div className="hero-socials">
             <a href={data.github} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Github size={24} />
+              <Github size={28} />
             </a>
             <a href={data.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Linkedin size={24} />
+              <Linkedin size={28} />
             </a>
             <a href={`mailto:${data.email}`} className="social-link">
-              <Mail size={24} />
-            </a>
-            <a href={`tel:${data.phone}`} className="social-link">
-              <Phone size={24} />
+              <Mail size={28} />
             </a>
           </div>
         </div>
 
-        <button className="scroll-indicator" onClick={scrollToNext}>
-          <ChevronDown size={32} className="bounce" />
-        </button>
+        <div className="hero-illustration">
+          <div className="hero-img-container">
+            <Code2 size={200} strokeWidth={1} />
+          </div>
+          <div className="hero-stats">
+            <div className="hero-stats-title">Quick Stats</div>
+            <div className="hero-stats-number">200+ 3+</div>
+            <div className="hero-stats-title">Problems | Yrs</div>
+          </div>
+        </div>
       </div>
     </section>
   );

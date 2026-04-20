@@ -1,0 +1,87 @@
+.floating-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border: 5px solid var(--color-black);
+  transition: transform 0.3s ease;
+}
+
+.shape-circle-pink {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  box-shadow: 6px 6px 0 var(--color-black);
+}
+
+.shape-rect-yellow {
+  width: 100px;
+  height: 120px;
+  background: var(--color-yellow);
+  box-shadow: 6px 6px 0 var(--color-black);
+}
+
+.shape-rect-mint {
+  width: 90px;
+  height: 90px;
+  background: var(--color-mint);
+  box-shadow: 6px 6px 0 var(--color-black);
+}
+
+.shape-rect-lime {
+  width: 110px;
+  height: 80px;
+  background: var(--color-lime);
+  box-shadow: 6px 6px 0 var(--color-black);
+}
+
+.shape-1 {
+  top: 120px;
+  left: 50px;
+  transform: rotate(-15deg);
+}
+
+.shape-2 {
+  top: 100px;
+  right: 80px;
+  transform: rotate(15deg);
+}
+
+.shape-3 {
+  bottom: 200px;
+  left: 80px;
+  transform: rotate(8deg);
+}
+
+.shape-4 {
+  top: 50%;
+  right: 60px;
+  transform: rotate(-10deg);
+}
+
+.shape-5 {
+  bottom: 150px;
+  right: 150px;
+  transform: rotate(0deg);
+}
+
+.shape-6 {
+  bottom: 100px;
+  left: 100px;
+  transform: rotate(-20deg);
+}
+
+@media (max-width: 768px) {
+  .shape {
+    display: none;
+  }
+}

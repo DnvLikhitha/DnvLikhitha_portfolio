@@ -1,59 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Award, Trophy } from 'lucide-react';
-import { Badge } from './ui/badge';
+import React from 'react';
 import '../styles/certifications.css';
 
 const Certifications = ({ certifications, achievements }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
-
   return (
-    <section id="certifications" className="certifications-section" ref={sectionRef}>
+    <section id="achievements" className="certifications-section">
       <div className="section-container">
-        <h2 className="section-title">Certifications & Achievements</h2>
+        <h2 className="section-title"><span className="highlight">Certifications</span> & Achievements</h2>
         
-        <div className="certifications-grid">
-          <div className={`cert-block neumorphic-card ${isVisible ? 'fade-in-up' : ''}`}>
-            <div className="cert-header">
-              <Award size={28} />
-              <h3>Certifications</h3>
-            </div>
-            <div className="cert-list">
+        <div className="certifications-container">
+          <div className="cert-card brutalist-card">
+            <h3 className="cert-title">Certifications</h3>
+            <ul className="cert-list">
               {certifications.map((cert) => (
-                <div key={cert.id} className="cert-item">
-                  <h4 className="cert-name">{cert.name}</h4>
-                  <Badge className="cert-issuer">{cert.issuer}</Badge>
-                </div>
+                <li key={cert.id} className="cert-item">
+                  {cert.name}
+                  <span className="cert-issuer">{cert.issuer}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div className={`achievements-block neumorphic-card ${isVisible ? 'fade-in-up' : ''}`} style={{ animationDelay: '150ms' }}>
-            <div className="achievements-header">
-              <Trophy size={28} />
-              <h3>Achievements</h3>
-            </div>
+          <div className="achievements-card brutalist-card">
+            <h3 className="achievements-title">Achievements</h3>
             <ul className="achievements-list">
               {achievements.map((achievement, idx) => (
                 <li key={idx} className="achievement-item">
