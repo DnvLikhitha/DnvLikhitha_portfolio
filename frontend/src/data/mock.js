@@ -9,9 +9,9 @@ export const portfolioData = {
     github: "https://github.com/DnvLikhitha",
     location: "Andhra Pradesh, India"
   },
-  
+
   about: "Passionate Software Engineer pursuing B.Tech in Computer Science at SRM University AP with a stellar 9.59 GPA. Specialized in AI/ML development and full-stack engineering, I've built scalable applications serving 100+ concurrent users and developed AI-powered solutions with 80-85% accuracy. My expertise spans from backend APIs to frontend UIs, with a strong foundation in data structures, algorithms, and modern frameworks.",
-  
+
   skills: {
     languages: ["C++", "Java", "Python", "C", "JavaScript", "PHP", "Dart"],
     coreCS: ["Data Structures & Algorithms", "OOPS", "DBMS", "Operating Systems", "Computer Networks"],
@@ -19,7 +19,7 @@ export const portfolioData = {
     databases: ["MySQL", "PostgreSQL", "MongoDB", "GCP", "Vercel", "Supabase"],
     aiml: ["Machine Learning", "NLP", "HuggingFace", "Lang Chain", "RAG", "Vector Databases (FAISS, Chroma)"]
   },
-  
+
   experience: [
     {
       id: 1,
@@ -42,14 +42,14 @@ export const portfolioData = {
       ]
     }
   ],
-  
+
   projects: [
     {
       id: 1,
       title: "Code Mentor AI",
       technologies: ["Python", "Flask", "PostgreSQL", "Google Gemini API", "OpenAI Whisper"],
       description: "Developed an advanced AI coding environment using the Google Gemini API for real-time code generation, debugging, and explanation across multiple languages, integrating code analysis and NLP techniques. Also developed a comprehensive system featuring OpenAI Whisper integration (Voice-to-Code) and secure data management using PostgreSQL, showcasing expertise in complex multimodal AI systems and robust data handling.",
-      link: "#"
+      link: "https://github.com/DnvLikhitha/Code_Mentor_Ai"
     },
     {
       id: 2,
@@ -77,17 +77,17 @@ export const portfolioData = {
       title: "Multilingual Government Scheme Support System",
       technologies: ["Python", "FastAPI", "RAG", "LLMs", "Vector DBs"],
       description: "Built a Retrieval-Augmented Generation (RAG) pipeline that uses HuggingFace sentence-transformer embeddings and ChromaDB vector search to retrieve relevant government schemes with high precision. Implemented end-to-end multilingual NLP workflow (translation → embeddings → retrieval → LLM generation), supporting 13+ Indian languages for broad accessibility.",
-      link: "#"
+      link: "https://github.com/DnvLikhitha/CivInsight"
     },
     {
       id: 6,
       title: "ConvoX",
       technologies: ["MERN Stack", "Socket.IO", "Redux Toolkit"],
       description: "Built a real-time chat app supporting 100+ concurrent users, enabling low-latency messaging, group chats, and media sharing with secure JWT authentication. Optimized APIs and MongoDB queries, reducing message load time by 30% and improving system responsiveness.",
-      link: "#"
+      link: "https://convo-x-chat-app.vercel.app/"
     }
   ],
-  
+
   education: [
     {
       id: 1,
@@ -114,7 +114,7 @@ export const portfolioData = {
       location: "Telangana"
     }
   ],
-  
+
   certifications: [
     {
       id: 1,
@@ -132,19 +132,19 @@ export const portfolioData = {
       issuer: "Skillsoft"
     }
   ],
-  
+
   achievements: [
     "Secured Top 5 position (5th place) out of 120+ teams in the Hackverse Hackathon organized by JNTU Kakinada.",
     "Recognized as a Finalist in the SRM AP NeoCodeathon 2024.",
     "Secured 2nd position in a hackathon conducted by Singularity Lab.",
     "Serving as the Co-Convenor of the Coding Club, leading and organizing coding events and initiatives."
   ],
-  
+
   codingProfiles: [
-    { name: "LeetCode", url: "https://leetcode.com", icon: "code" },
-    { name: "Code360", url: "https://code360.com", icon: "code-2" },
-    { name: "HackerRank", url: "https://hackerrank.com", icon: "terminal" },
-    { name: "CodeChef", url: "https://codechef.com", icon: "chef-hat" },
-    { name: "CodeForces", url: "https://codeforces.com", icon: "swords" }
+    { name: "LeetCode", url: "https://leetcode.com/u/Likhitha_chittineedi/", icon: "code" },
+    { name: "Code360", url: "https://www.naukri.com/code360/profile/67da92a6-5924-40a2-8e90-f29cf937291b", icon: "code-2" },
+    { name: "HackerRank", url: "https://www.hackerrank.com/profile/AP23110010469", icon: "terminal" },
+    { name: "CodeChef", url: "https://www.codechef.com/users/dnvlikhitha_ch", icon: "chef-hat" },
+    { name: "CodeForces", url: "https://codeforces.com/profile/dnvlikhitha", icon: "swords" }
   ]
 };

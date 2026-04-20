@@ -27,10 +27,16 @@ const Projects = ({ data }) => {
                 ))}
               </div>
               
-              <Button className="project-link-btn brutalist-btn">
+              <a 
+                href={project.link || "#"} 
+                target="_blank" 
+                rel="noreferrer"
+                className="project-link-btn brutalist-btn"
+                style={{ textDecoration: 'none' }}
+              >
                 <ExternalLink size={20} />
                 <span>View Project</span>
-              </Button>
+              </a>
             </div>
           ))}
         </div>
