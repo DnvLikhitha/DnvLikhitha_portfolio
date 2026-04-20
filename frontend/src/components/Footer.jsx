@@ -45,7 +45,7 @@ const Footer = ({ data }) => {
 
       <div className="footer-bottom">
         <p className="footer-copyright">
-          Made with <Heart size={16} className="heart-icon" /> by {data.name.split(' ')[0]} © {currentYear}
+          © {currentYear} {data.name.split(' ')[0]}. All rights reserved.
         </p>
       </div>
     </footer>
