@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dnv-likhitha-portfolio-g4gm.vercel.app/sitemap.xml

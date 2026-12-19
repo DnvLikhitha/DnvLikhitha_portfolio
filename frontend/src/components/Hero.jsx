@@ -1,108 +1,67 @@
-import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Code2 } from 'lucide-react';
-import { Button } from './ui/button';
-import '../styles/hero.css';
+import { ArrowDown, BriefcaseBusiness, CodeXml, GraduationCap, Users } from 'lucide-react'
+import { profile, stats } from '../data/portfolio'
+import { Socials } from './Common'
 
-const Hero = ({ data }) => {
-  const [displayRole, setDisplayRole] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+const statIcons = [GraduationCap, CodeXml, BriefcaseBusiness, Users]
 
-  const roles = [
-    'Software Engineer',
-    'AI Engineer',
-    'Full-Stack Developer',
-    'Problem Solver'
-  ];
-
-  useEffect(() => {
-    const handleTyping = () => {
-      const currentRole = roles[loopNum % roles.length];
-      const updatedText = isDeleting
-        ? currentRole.substring(0, displayRole.length - 1)
-        : currentRole.substring(0, displayRole.length + 1);
-
-      setDisplayRole(updatedText);
-
-      if (!isDeleting && updatedText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 2000);
-        setTypingSpeed(100);
-      } else if (isDeleting && updatedText === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-        setTypingSpeed(150);
-      } else {
-        setTypingSpeed(isDeleting ? 50 : 150);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [displayRole, isDeleting, loopNum, typingSpeed]);
-
+function Portrait() {
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-content">
-        <div className="hero-text">
-          <div className="hero-badge">Hello, I'm</div>
-          <h1 className="hero-name">
-            <span className="highlight">DNV Likhitha</span><br />
-            Chittineedi
-          </h1>
-          <div className="hero-title">
-            <span>{displayRole}</span>
-            <span className="typing-cursor">|</span>
-          </div>
-          <p className="hero-tagline">
-            Computer Science student at SRM University AP, passionate about building intelligent systems and solving complex problems with AI/ML.
-          </p>
-          
-          <div className="hero-actions">
-            <Button 
-              className="brutalist-btn"
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              View My Work
-            </Button>
-            <Button 
-              className="brutalist-btn secondary"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Get In Touch
-            </Button>
-          </div>
-
-          <div className="hero-socials">
-            <a href={data.github} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Github size={28} />
-            </a>
-            <a href={data.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Linkedin size={28} />
-            </a>
-            <a href={`mailto:${data.email}`} className="social-link">
-              <Mail size={28} />
-            </a>
-          </div>
+    <div className="portrait">
+      <svg className="swoop" aria-hidden="true" viewBox="0 0 126 91" fill="none">
+        <path d="M4 81C27 80 63 40 42 32C18 24 29 86 84 48Q104 34 115 9M90 16Q104 12 116 5L120 31" />
+      </svg>
+      <svg className="sparks" viewBox="0 0 80 84" aria-hidden="true">
+        <path d="M30 2Q33 31 56 34Q32 36 30 66Q26 37 4 34Q26 31 30 2Z" />
+        <path d="M62 48Q63 61 76 64Q63 66 62 80Q60 66 49 64Q60 62 62 48Z" />
+      </svg>
+      <div className="polaroid">
+        <img className="photo" src="/likhitha-900.webp" srcSet="/likhitha-480.webp 480w, /likhitha-900.webp 900w"
+          sizes="(max-width: 760px) 78vw, 390px" alt={profile.name} width="900" height="1193" fetchPriority="high" />
+        <div className="signature" aria-hidden="true">Likhitha
+          <svg viewBox="0 0 42 40"><path d="M19 35C12 23 -1 18 4 9Q10 -1 19 14C30 -8 48 4 31 22Z" /></svg>
         </div>
+        <svg className="smile" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" strokeWidth="3" />
+          <g fill="#121212" stroke="none">
+            <ellipse cx="36" cy="39" rx="4.6" ry="11" />
+            <ellipse cx="64" cy="39" rx="4.6" ry="11" />
+          </g>
+          <path d="M23 56C32 86 69 86 77 56M19 58L27 54M73 54L81 58" fill="none" strokeWidth="4" />
+        </svg>
+      </div>
+    </div>
+  )
+}
 
-        <div className="hero-illustration">
-          <div className="hero-img-container">
-            <img 
-              src="/profile-photo.jpg" 
-              alt="DNV Likhitha Chittineedi" 
-              className="hero-profile-img"
-            />
+export default function Hero() {
+  const [initials, first, last] = profile.name.split(' ')
+  return (
+    <section id="home" aria-label="Introduction">
+      <div className="wrap">
+        <div className="hero">
+          <div className="intro">
+            <div className="availability">
+              <span className="status">{profile.status}</span>
+              <span className="batch"><GraduationCap size={18} />{profile.batch}</span>
+            </div>
+            <h1>{initials} <span>{first}</span><br />{last}.</h1>
+            <p className="headline">{profile.headline.replace('AI Systems', 'AI\u00a0Systems')}</p>
+            <p className="description">{profile.intro}</p>
+            <a className="button" href="#projects">View Projects <ArrowDown /></a>
+            <Socials contact />
           </div>
-          <div className="hero-stats">
-            <div className="hero-stats-title">Quick Stats</div>
-            <div className="hero-stats-number">200+</div>
-            <div className="hero-stats-title">Problems Solved</div>
-          </div>
+          <Portrait />
         </div>
+        <dl className="stats frame">
+          {stats.map(([number, label, suffix], index) => {
+            const Icon = statIcons[index]
+            return <div key={label} className="stat">
+              <dt><span className="tile"><Icon /></span>{label}</dt>
+              <dd>{number}{suffix && <small>{suffix}</small>}</dd>
+            </div>
+          })}
+        </dl>
       </div>
     </section>
-  );
-};
-
-export default Hero;
+  )
+}
